@@ -1,0 +1,21 @@
+================================================================================================
+ RhythMAX - HIGH SCORES
+ THE YOUKAI MOUNTAIN ~ MYSTERIOUS MOUNTAIN  /  ZUN
+ song id: youkai_mountain    updated: 2026-12-03 12:02
+================================================================================================
+
+[ EASY  Lv.3 ]
+  (no scores yet)
+
+[ NORMAL  Lv.6 ]
+  (no scores yet)
+
+[ HARD  Lv.10 ]
+  (no scores yet)
+
+[ LUNATIC  Lv.14 ]
+  (no scores yet)
+
+------------------------------------------------------------------------------------------------
+# Machine-readable copy below (used by RhythMAX to restore scores). Edit at your own risk.
+#RXDATA {}

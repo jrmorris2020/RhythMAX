@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RhythMAX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="engine/img/icon.png">
+<link rel="stylesheet" href="engine/rhythmax.css">
+</head>
+<body>
+<canvas id="ambient"></canvas>
+<div id="stage">
+  <video id="bga" muted playsinline preload="auto"></video>
+  <div id="bga-dim"></div>
+  <canvas id="cv-main"></canvas>
+  <canvas id="cv-glow-a"></canvas>
+  <canvas id="cv-glow-b"></canvas>
+</div>
+<div id="fatal" hidden></div>
+<noscript><div id="nojs">RhythMAX needs JavaScript. Please open this file in Chrome, Edge or Firefox.</div></noscript>
+
+<!-- engine (plain scripts so the game runs straight from the folder, no install, no server) -->
+<script src="engine/js/font.js"></script>
+<script src="engine/js/core.js"></script>
+<script src="engine/js/gfx.js"></script>
+<script src="engine/js/audio.js"></script>
+<script src="engine/js/input.js"></script>
+<script src="engine/js/data.js"></script>
+<script src="engine/js/scores.js"></script>
+<script src="engine/js/game.js"></script>
+<script src="engine/js/main.js"></script>
+<script src="engine/js/screens.js"></script>
+<script>
+  // If the engine files could not be loaded (for example when RhythMAX.html is opened straight from
+  // inside the .zip without extracting it), explain what to do instead of showing a black page.
+  var RXok = window.RX && RX.main && RX.main.boot && RX.gfx && RX.audio && RX.data && RX.scores &&
+    RX.main.screens && RX.main.screens.boot && RX.main.screens.songselect;
+  if (!RXok) {
+    var fatal = document.getElementById('fatal');
+    fatal.textContent = 'RhythMAX could not load its game files.\n\n' +
+      'Unzip (extract) the whole RhythMAX folder first, then open RhythMAX.html from inside the extracted folder.';
+    // inline styles: the page stylesheet is usually missing in this situation too
+    document.body.style.cssText = 'margin:0;background:#07060f;';
+    fatal.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;' +
+      'padding:18px 22px;background:#12102a;border:2px solid #19e6ff;color:#e8f4ff;' +
+      'font:16px/1.5 Segoe UI,Arial,sans-serif;text-align:center;white-space:pre-wrap;';
+    fatal.hidden = false;
+  }
+</script>
+</body>
+</html>

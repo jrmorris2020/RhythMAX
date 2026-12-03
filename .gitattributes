@@ -1,0 +1,2 @@
+# store every file exactly as it is (the Windows launcher needs CRLF, the score tables use CRLF for Notepad)
+* -text

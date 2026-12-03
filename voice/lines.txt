@@ -1,0 +1,167 @@
+﻿RhythMAX announcer - voice lines
+========================================================================
+rhythmax         rhythmax.mp3           RhythMAX!
+                                        リズマックス!
+
+welcome          welcome.mp3            Welcome to RhythMAX!
+                                        ウェルカム トゥ リズマックス!
+
+press_start      press_start.mp3        Press start!
+                                        プレス スタート!
+
+welcome_back     welcome_back.mp3       Welcome back!
+                                        ウェルカム バック!
+
+select_mode      select_mode.mp3        Select your mode!
+                                        セレクト ユア モード!
+
+choose_channel   choose_channel.mp3     Choose your channel!
+                                        チューズ ユア チャンネル!
+
+select_song      select_song.mp3        Select your song!
+                                        セレクト ユア ソング!
+
+nice_choice      nice_choice.mp3        Nice choice!
+                                        ナイス チョイス!
+
+so_cool          so_cool.mp3            Wow! So cool!
+                                        ワオ! ソー クール!
+
+favorite         favorite.mp3           I love it!
+                                        アイ ラブ イット!
+
+options          options.mp3            Option setting!
+                                        オプション セッティング!
+
+ranking          ranking.mp3            Ranking check!
+                                        ランキング チェック!
+
+how_to           how_to.mp3             How to play!
+                                        ハウ トゥ プレイ!
+
+easy             easy.mp3               Easy! Relax, okay?
+                                        イージー! リラックス してね!
+
+normal           normal.mp3             Normal! Fight!
+                                        ノーマル! ファイト!
+
+hard             hard.mp3               Hard! You are so strong!
+                                        ハード! ユー アー ソー ストロング!
+
+lunatic          lunatic.mp3            Lunatic! Oh my gah!
+                                        ルナティック! オーマイガー!
+
+are_you_ready    are_you_ready.mp3      Are you ready?
+                                        アー ユー レディ?
+
+lets_go          lets_go.mp3            Let's go!
+                                        レッツ ゴー!
+
+here_we_go       here_we_go.mp3         Here we go!
+                                        ヒア ウィー ゴー!
+
+ganbatte         ganbatte.mp3           Do your best!
+                                        ガンバッテ!
+
+combo_50         combo_50.mp3           Nice combo!
+                                        ナイス コンボ!
+
+combo_100        combo_100.mp3          Great! Hundred combo!
+                                        グレイト! ハンドレッド コンボ!
+
+combo_200        combo_200.mp3          Amazing!
+                                        アメイジング!
+
+combo_300        combo_300.mp3          Fantastic!
+                                        ファンタスティック!
+
+combo_400        combo_400.mp3          Unbelievable!
+                                        アンビリーバブル!
+
+combo_500        combo_500.mp3          On fire!
+                                        オン ファイア!
+
+combo_600        combo_600.mp3          Wonderful!
+                                        ワンダフル!
+
+combo_700        combo_700.mp3          Sugoi sugoi!
+                                        スゴイ スゴーイ!
+
+combo_800        combo_800.mp3          Super star!
+                                        スーパー スター!
+
+combo_900        combo_900.mp3          No stop!
+                                        ノー ストップ!
+
+combo_1000       combo_1000.mp3         Legend!
+                                        レジェンド!
+
+keep_it_up       keep_it_up.mp3         Keep it up!
+                                        キープ イット アップ!
+
+you_can_do_it    you_can_do_it.mp3      You can do it!
+                                        ユー キャン ドゥー イット!
+
+burst_ready      burst_ready.mp3        MAX Burst ready! Press space!
+                                        マックス バースト レディ! プレス スペース!
+
+burst            burst.mp3              RhythMAX Burst!
+                                        リズマックス バースト!
+
+just_burst       just_burst.mp3         Just timing!
+                                        ジャスト タイミング!
+
+dont_give_up     dont_give_up.mp3       Don't give up!
+                                        ドント ギブ アップ!
+
+stage_clear      stage_clear.mp3        Stage clear!
+                                        ステージ クリア!
+
+full_combo       full_combo.mp3         Full combo! Perfect!
+                                        フル コンボ! パーフェクト!
+
+all_perfect      all_perfect.mp3        All perfect! You are number one!
+                                        オール パーフェクト! ユー アー ナンバー ワン!
+
+stage_failed     stage_failed.mp3       Stage failed. Don't mind! Try again!
+                                        ステージ フェイルド。 ドンマイ! トライ アゲイン!
+
+new_record       new_record.mp3         New record!
+                                        ニュー レコード!
+
+rank_sss         rank_sss.mp3           Triple S!
+                                        トリプル エス!
+
+rank_ss          rank_ss.mp3            Double S!
+                                        ダブル エス!
+
+rank_s           rank_s.mp3             S rank!
+                                        エス ランク!
+
+rank_a           rank_a.mp3             A rank!
+                                        エー ランク!
+
+rank_b           rank_b.mp3             Good! B rank!
+                                        グッド! ビー ランク!
+
+rank_c           rank_c.mp3             C rank!
+                                        シー ランク!
+
+rank_d           rank_d.mp3             D rank!
+                                        ディー ランク!
+
+thank_you        thank_you.mp3          Thank you for playing!
+                                        サンキュー フォー プレイング!
+
+yatta            yatta.mp3              Yay!
+                                        ヤッター!
+
+pause            pause.mp3              Pause!
+                                        ポーズ!
+
+tap_to_the_beat  tap_to_the_beat.mp3    Tap to the beat!
+                                        タップ トゥ ザ ビート!
+
+see_you          see_you.mp3            See you next time! Bye-bye!
+                                        シー ユー ネクスト タイム! バイバーイ!
+
