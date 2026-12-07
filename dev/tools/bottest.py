@@ -1,8 +1,10 @@
 # Plays a chart with an in-page bot (exact timestamps) and checks every judgement count.
-import asyncio, sys, json
+#   [RX_SONG=<song id>] python3 bottest.py <url> <out dir> <diff>
+import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 
 URL, OUT, DIFF = sys.argv[1], sys.argv[2], sys.argv[3]
+SONG = os.environ.get('RX_SONG', 'youkai_mountain')  # song id to play: RX_SONG=draculas_castle python3 ...
 NAV = {'easy': ['ArrowUp'], 'normal': [], 'hard': ['ArrowDown'], 'lunatic': ['ArrowDown', 'ArrowDown']}
 
 BOT = r'''
@@ -85,7 +87,7 @@ async def main():
 
         for k in ['Enter', 'Enter', 'Enter', 'Enter']:
             await key(k, 900)
-        await pg.evaluate("RX.ui.diff = 'normal'")
+        await pg.evaluate(f"RX.ui.diff = 'normal'; RX.ui.song = '{SONG}'")
         await key('Escape', 900)
         await key('Enter', 900)
         for k in NAV[DIFF]:
@@ -94,12 +96,13 @@ async def main():
         assert not await pg.evaluate('RX.settings.auto')
         await key('Enter', 100)
         await pg.wait_for_function("RX.main.screen && RX.main.screen.name === 'game'", timeout=5000)
+        assert await pg.evaluate('[RX.main.screen.game.song.id, RX.main.screen.game.diff]') == [SONG, DIFF], 'wrong song or difficulty selected'
         await pg.wait_for_timeout(300)
         await pg.evaluate(BOT)
         print('planned presses', await pg.evaluate('window.__planned'), 'expect', await pg.evaluate('window.__expect'))
         await pg.wait_for_function("RX.main.screen && RX.main.screen.name === 'results'", timeout=240000, polling=250)
         await pg.wait_for_timeout(4500)
-        await pg.screenshot(path=f'{OUT}/bot_{DIFF}_results.png')
+        await pg.screenshot(path=f'{OUT}/bot_{SONG}_{DIFF}_results.png')
         res = await pg.evaluate('''() => { const s = RX.main.screen; return {res: s.res, saved: s.saved, mode: RX.scores.mode(), stored: RX.scores.list(s.played.song.id, s.played.diff).length}; }''')
         exp = await pg.evaluate('window.__expect')
         r = res['res']

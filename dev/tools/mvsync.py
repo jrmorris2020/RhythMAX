@@ -1,9 +1,10 @@
 # Diagnose MV sync in-game: signed error of the presented video frame vs the song clock.
-#   python3 mvsync.py <url> <seconds> [diff]
-import asyncio, sys, json, statistics
+#   [RX_SONG=<song id>] python3 mvsync.py <url> <seconds> [diff]
+import asyncio, os, sys, json, statistics
 from playwright.async_api import async_playwright
 URL, DUR = sys.argv[1], float(sys.argv[2])
 DIFF = sys.argv[3] if len(sys.argv) > 3 else 'normal'
+SONG = os.environ.get('RX_SONG', 'youkai_mountain')  # song id to play: RX_SONG=draculas_castle python3 ...
 NAV = {'easy': ['ArrowUp'], 'normal': [], 'hard': ['ArrowDown'], 'lunatic': ['ArrowDown', 'ArrowDown']}
 
 async def main():
@@ -19,7 +20,7 @@ async def main():
             await pg.keyboard.press(k); await pg.wait_for_timeout(wait)
         for k in ['Enter', 'Enter', 'Enter', 'Enter']:
             await key(k, 900)
-        await pg.evaluate("RX.ui.diff = 'normal'")
+        await pg.evaluate(f"RX.ui.diff = 'normal'; RX.ui.song = '{SONG}'")
         await key('Escape', 900); await key('Enter', 900)
         for k in NAV[DIFF]:
             await key(k, 300)

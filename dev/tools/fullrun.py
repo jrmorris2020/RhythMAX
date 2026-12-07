@@ -1,9 +1,11 @@
 # Full autoplay run of one chart; checks sync, judgements, clear, results; screenshots along the way.
-import asyncio, sys, json
+#   [RX_SONG=<song id>] python3 fullrun.py <url> <out dir> <diff> [screenshot times]
+import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 
 URL, OUT, DIFF = sys.argv[1], sys.argv[2], sys.argv[3]
 SHOTS = [float(x) for x in (sys.argv[4].split(',') if len(sys.argv) > 4 and sys.argv[4] else [])]
+SONG = os.environ.get('RX_SONG', 'youkai_mountain')  # song id to play: RX_SONG=draculas_castle python3 ...
 
 NAV = {'easy': ['ArrowUp'], 'normal': [], 'hard': ['ArrowDown'], 'lunatic': ['ArrowDown', 'ArrowDown']}
 
@@ -36,8 +38,8 @@ async def main():
         for k in ['Enter', 'Enter', 'Enter', 'Enter']:
             await key(k, 900)
         assert await pg.evaluate("RX.main.screen.name") == 'songselect'
-        # reset difficulty to normal first
-        await pg.evaluate("RX.ui.diff = 'normal'")
+        # reset difficulty to normal first and pick the song
+        await pg.evaluate(f"RX.ui.diff = 'normal'; RX.ui.song = '{SONG}'")
         await key('Escape', 900)
         await key('Enter', 900)
         for k in NAV[DIFF]:
@@ -49,8 +51,11 @@ async def main():
         await key('ArrowDown', 150)
         await key('Enter', 100)
         await pg.wait_for_function("RX.main.screen && RX.main.screen.name === 'game'", timeout=5000)
-        d = await pg.evaluate('RX.main.screen.game.diff')
-        print('playing', d, 'auto', await pg.evaluate('RX.main.screen.game.auto'))
+        info = await pg.evaluate('''() => { const g = RX.main.screen.game, tm = g.song.timing;
+            return {song: g.song.id, diff: g.diff, auto: g.auto, notes: g.notes.length, holds: g.holds, endT: +g.endT.toFixed(3),
+                    tempo: tm.seg.map((x) => [x.b, x.bpm, +x.t.toFixed(4)]), last: +Math.max(...g.notes.map(n => n.endT)).toFixed(3)}; }''')
+        print('playing', json.dumps(info))
+        assert info['song'] == SONG and info['diff'] == DIFF, 'wrong song or difficulty selected'
         # in-page sync sampler
         await pg.evaluate('''() => {
             window.__sync = []; window.__burst = [];
@@ -79,6 +84,10 @@ async def main():
         await pg.screenshot(path=f'{OUT}/{DIFF}_results.png')
         res = await pg.evaluate('''() => { const s = RX.main.screen; const g = s.played; return {res: s.res, saved: s.saved, total: g.notes.length, holds: g.holds, endT: g.endT, life: g.life}; }''')
         print(json.dumps(res))
+        r = res['res']
+        if info['auto']:  # autoplay must be flawless: every note PERFECT, every hold kept, combo = notes + holds
+            ok = r['cleared'] and r['p'] == res['total'] and r['g'] + r['go'] + r['b'] + r['m'] == 0 and r['hok'] == res['holds'] and r['hng'] == 0 and r['combo'] == res['total'] + res['holds']
+            print('RESULT', 'PASS' if ok else 'FAIL', SONG, DIFF)
         sync = await pg.evaluate('window.__sync')
         bursts = await pg.evaluate('window.__burst')
         errs = [abs(a - b) for a, b, v in sync]
