@@ -1,8 +1,9 @@
 # Pause/resume, restart, quit, stage break, retry, and the remaining menu screens.
-import asyncio, sys, json
+import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 
 URL, OUT = sys.argv[1], sys.argv[2]
+SONG = os.environ.get('RX_SONG', 'youkai_mountain')  # song id to play: RX_SONG=draculas_castle python3 ...
 
 STATE = '''() => { const s = RX.main.screen; const g = s && s.game; const A = RX.audio; const now = performance.now();
   return g ? {scr: s.name, t: +g.t.toFixed(4), clock: +g.clock.time(now).toFixed(4), el: +A.el.currentTime.toFixed(4), state: g.clock.state,
@@ -39,7 +40,7 @@ async def main():
 
         for k in ['Enter', 'Enter', 'Enter', 'Enter']:
             await key(k, 900)
-        await pg.evaluate("RX.ui.diff = 'normal'")
+        await pg.evaluate(f"RX.ui.diff = 'normal'; RX.ui.song = '{SONG}'")
         await key('Escape', 900)
         await key('Enter', 900)
         await key('ArrowUp', 300)  # easy

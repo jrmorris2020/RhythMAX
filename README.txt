@@ -109,6 +109,9 @@ FILES  (everything is meant to be swapped or extended)
       jacket.png                song-select picture
       easy.chart.js ...         the four beatmaps: Easy 3, Normal 6,
       lunatic.chart.js          Hard 10, Lunatic 14
+  songs/draculas_castle/        the same set: audio.mp3, mv.mp4, jacket.png,
+                                song.js (two tempos: 136.1 BPM, then 132.15
+                                from bar 48) and four beatmaps (3/6/10/14)
   voice/                        the announcer: one mp3 per line,
                                 lines.js (ids used by the game), lines.txt
   scores/                       one high-score .txt per song
@@ -141,8 +144,10 @@ CREDITS
 -------
   Music        "The Youkai Mountain ~ Mysterious Mountain" (Hatate Himekaidou's
                theme, Double Spoiler) by ZUN / Team Shanghai Alice.
-               Touhou Project is (c) Team Shanghai Alice. RhythMAX is a free,
-               non-commercial fan-made demo.
+               Touhou Project is (c) Team Shanghai Alice.
+               "Dracula's Castle" (Castlevania: Symphony of the Night) by
+               Michiru Yamane. Castlevania is (c) Konami.
+               RhythMAX is a free, non-commercial fan-made demo.
   Announcer    synthesized with Kokoro-82M (Apache-2.0), voice "jf_tebukuro".
   Everything else (game, music video, charts, pixel art, sound effects)
                was made for RhythMAX.

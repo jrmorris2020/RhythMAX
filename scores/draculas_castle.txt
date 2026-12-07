@@ -1,0 +1,21 @@
+================================================================================================
+ RhythMAX - HIGH SCORES
+ DRACULA'S CASTLE  /  MICHIRU YAMANE
+ song id: draculas_castle    updated: 2026-12-07 15:37
+================================================================================================
+
+[ EASY  Lv.3 ]
+  (no scores yet)
+
+[ NORMAL  Lv.6 ]
+  (no scores yet)
+
+[ HARD  Lv.10 ]
+  (no scores yet)
+
+[ LUNATIC  Lv.14 ]
+  (no scores yet)
+
+------------------------------------------------------------------------------------------------
+# Machine-readable copy below (used by RhythMAX to restore scores). Edit at your own risk.
+#RXDATA {}
